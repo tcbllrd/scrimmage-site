@@ -428,12 +428,13 @@ a { color: inherit; text-decoration-color: var(--pink); text-underline-offset: 0
 
 /* ---------- Gallery ---------- */
 
-.gallery { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
+.gallery { list-style: none; margin: 0; padding: 0; columns: 3 18rem; column-gap: 1.5rem; }
+.gallery li { break-inside: avoid; margin-bottom: 1.75rem; }
 .gallery a { display: block; background: var(--white); padding: 0.6rem; box-shadow: 6px 6px 0 var(--black); transition: transform 0.15s ease; }
 .gallery li:nth-child(odd) a { transform: rotate(-1deg); }
 .gallery li:nth-child(even) a { transform: rotate(1deg); }
 .gallery a:hover { transform: rotate(0) scale(1.02); }
-.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.gallery img { width: 100%; height: auto; }
 
 /* ---------- Follow band ---------- */
 

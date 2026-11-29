@@ -30,7 +30,7 @@ description: Scrimmage! champions and the teams who've played.
     <h2 class="h3d" id="teams-heading">Teams who've played</h2>
     <p class="card">
       {%- for team in teams.teams -%}
-        <span class="card__team">{{ team.name }}{% if team.home_team %}<small>Home team</small>{% endif %}{% if not loop.last %}<span class="vs" aria-hidden="true">vs</span>{% endif %}</span>{% if not loop.last %} {% endif %}
+        <span class="card__team">{{ team.name }}{% if team.home_team %}<small>Home team</small>{% endif %}{% if team.note %}<small class="card__note">{{ team.note }}</small>{% endif %}{% if not loop.last %}<span class="vs" aria-hidden="true">vs</span>{% endif %}</span>{% if not loop.last %} {% endif %}
       {%- endfor -%}
     </p>
   </div>

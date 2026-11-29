@@ -8,78 +8,187 @@
   "teams": [
     {
       "name": "Twelve People",
+      "note": "Every show",
       "home_team": true
     },
     {
+      "name": "Plinky Plonk",
+      "note": "",
+      "home_team": false
+    },
+    {
       "name": "The Silent Soundtrack",
+      "note": "",
       "home_team": false
     },
     {
-      "name": "A Likely Story",
+      "name": "Jiu Jitsu Entertainment Company",
+      "note": "",
       "home_team": false
     },
     {
-      "name": "Cold Cuts",
+      "name": "The Bozos",
+      "note": "Will Hines and Sarah Claspell",
       "home_team": false
     },
     {
       "name": "Scamps",
+      "note": "",
       "home_team": false
     },
     {
-      "name": "Sam & AJ",
+      "name": "Slumber Party",
+      "note": "",
       "home_team": false
     },
     {
       "name": "Lobster Tango",
+      "note": "",
       "home_team": false
     },
     {
-      "name": "Couples Therapy",
-      "home_team": false
-    },
-    {
-      "name": "Hot Mess Express",
-      "home_team": false
-    },
-    {
-      "name": "Sundae",
-      "home_team": false
-    },
-    {
-      "name": "Darlings",
-      "home_team": false
-    },
-    {
-      "name": "Nana",
-      "home_team": false
-    },
-    {
-      "name": "The Wilsons",
-      "home_team": false
-    },
-    {
-      "name": "Comedasians",
-      "home_team": false
-    },
-    {
-      "name": "Gatekeepers",
+      "name": "A Likely Story",
+      "note": "",
       "home_team": false
     },
     {
       "name": "Hoof",
+      "note": "",
       "home_team": false
     },
     {
-      "name": "Lizard Brain",
+      "name": "The Gatekeepers",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Comediasians",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "The Wilsons",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Cold Cuts",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Pretty Little Improvisers",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Dough Dough",
+      "note": "From LA",
       "home_team": false
     },
     {
       "name": "Five Not Guys",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Velour",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Sam & AJ",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Pigeonhole",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Hot Mess Express",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Couples Therapy",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Nana",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Fluff",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Goo",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "A Very Capable Boy",
+      "note": "",
       "home_team": false
     },
     {
       "name": "Snack Time",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Lizard Brain",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "The Dish",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "The Non-Recyclables",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Heatwave",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Moody",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Book Club",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Darlings/Sweethearts",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Sundae",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Custard",
+      "note": "",
+      "home_team": false
+    },
+    {
+      "name": "Nice People",
+      "note": "",
       "home_team": false
     }
   ]

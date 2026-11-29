@@ -216,6 +216,10 @@ content:
           - name: name
             label: Team name
             type: string
+          - name: note
+            label: Note (optional)
+            type: string
+            description: Shows small next to the name, e.g. From LA
           - name: home_team
             label: Home team
             type: boolean

@@ -383,6 +383,7 @@ a { color: inherit; text-decoration-color: var(--pink); text-underline-offset: 0
   font-family: var(--label); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.12em;
   color: var(--black); background: var(--yellow); padding: 0.1rem 0.4rem; margin-left: 0.4em; vertical-align: 0.6em;
 }
+.card__team small.card__note { background: none; color: var(--chalk); padding: 0; text-transform: uppercase; }
 .vs {
   display: inline-block;
   font-family: var(--display); font-size: 0.55em;

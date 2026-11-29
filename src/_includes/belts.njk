@@ -1,0 +1,19 @@
+{#- Expects: belts (array of champions) -#}
+<ul class="belts">
+  {%- for c in belts %}
+  {%- set tier = c | beltTier %}
+  <li class="belt-card belt-card--{{ tier }}">
+    <div class="belt">
+      <span class="belt__side" aria-hidden="true"></span>
+      <span class="belt__plate"><span class="belt__face"><span class="belt__name">{{ c.team }}</span></span></span>
+      <span class="belt__side" aria-hidden="true"></span>
+    </div>
+    <p class="belt-card__titles">
+      {%- if c.season_champion %}<span class="chip chip--yellow">Season champions</span>{% endif %}
+      {%- if c.special %}<span class="chip chip--pink">{{ c.special }}</span>{% endif %}
+      {%- if c.title_card %}<span class="chip chip--light">Title card</span>{% endif %}
+      {%- if c.undercard %}<span class="chip">Undercard</span>{% endif %}
+    </p>
+  </li>
+  {%- endfor %}
+</ul>

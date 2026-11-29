@@ -56,6 +56,20 @@ export default function (eleventyConfig) {
     return escaped.replace(/==(.+?)==/g, '<span class="hl">$1</span>');
   });
 
+  // Champions: work out each team's top honour, and sort the list so
+  // season champions come first, then special titles, title card, undercard.
+  const tierOf = (c) =>
+    c.season_champion ? "gold" : c.special ? "special" : c.title_card ? "silver" : "bronze";
+  const tierRank = { gold: 0, special: 1, silver: 2, bronze: 3 };
+  eleventyConfig.addFilter("beltTier", tierOf);
+  eleventyConfig.addFilter("byTier", (list = []) =>
+    list
+      .map((c, i) => ({ c, i }))
+      .sort((a, b) => tierRank[tierOf(a.c)] - tierRank[tierOf(b.c)] || a.i - b.i)
+      .map((x) => x.c)
+  );
+  eleventyConfig.addFilter("seasonChamps", (list = []) => list.filter((c) => c.season_champion));
+
   // Strips the == markers for places that can't show colour (page titles, alt text).
   eleventyConfig.addFilter("plain", (value) => String(value || "").replace(/==/g, ""));
 

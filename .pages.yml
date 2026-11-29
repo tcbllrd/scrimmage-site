@@ -196,18 +196,31 @@ content:
     path: src/_data/teams.json
     format: json
     fields:
+      - name: champions_intro
+        label: Hall of champions intro
+        type: text
       - name: champions
         label: Champions
+        description: One entry per team. Tick every title they've won. Season champions also show on the home page.
         type: object
         list: true
         fields:
-          - name: title
-            label: Title
-            type: string
-            description: e.g. October champions
           - name: team
             label: Team
             type: string
+          - name: season_champion
+            label: Season champions
+            type: boolean
+          - name: title_card
+            label: Won a title card fight
+            type: boolean
+          - name: undercard
+            label: Won an undercard fight
+            type: boolean
+          - name: special
+            label: Special title (optional)
+            type: string
+            description: e.g. Big Scene champions
       - name: teams
         label: Teams who've played
         type: object

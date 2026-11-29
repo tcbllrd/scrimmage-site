@@ -52,6 +52,20 @@ permalink: /
   </div>
 </section>
 
+{%- set seasonBelts = teams.champions | seasonChamps -%}
+{%- if seasonBelts.length %}
+<section class="section chalk chalk--deep" aria-labelledby="belts-heading">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="h3d" id="belts-heading">Season champions</h2>
+      <a class="link-arrow" href="/teams/">Hall of champions</a>
+    </div>
+    {%- set belts = seasonBelts -%}
+    {% include "belts.njk" %}
+  </div>
+</section>
+{%- endif %}
+
 {%- if press.quotes and press.quotes.length %}
 <section class="section chalk" aria-labelledby="reviews-heading">
   <div class="wrap">

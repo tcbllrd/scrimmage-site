@@ -14,12 +14,10 @@ description: Scrimmage! champions and the teams who've played.
 {%- if teams.champions and teams.champions.length %}
 <section class="section concrete" aria-labelledby="champs-heading">
   <div class="wrap">
-    <h2 class="h3d" id="champs-heading">Champions</h2>
-    <ul class="champs">
-      {%- for c in teams.champions %}
-      <li class="champ"><span class="chip chip--yellow">{{ c.title }}</span><span class="champ__team">{{ c.team }}</span></li>
-      {%- endfor %}
-    </ul>
+    <h2 class="h3d" id="champs-heading">Hall of champions</h2>
+    {%- if teams.champions_intro %}<p class="lede">{{ teams.champions_intro }}</p>{% endif %}
+    {%- set belts = teams.champions | byTier -%}
+    {% include "belts.njk" %}
   </div>
 </section>
 {%- endif %}

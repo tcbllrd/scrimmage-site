@@ -1,8 +1,103 @@
 {
+  "champions_intro": "Every Scrimmage! has two fights: the undercard and the title card. These are the teams who've taken a belt home.",
   "champions": [
     {
-      "title": "October champions",
-      "team": "Sam & AJ"
+      "team": "Cold Cuts",
+      "season_champion": true,
+      "title_card": true,
+      "undercard": false,
+      "special": ""
+    },
+    {
+      "team": "Five Not Guys",
+      "season_champion": true,
+      "title_card": true,
+      "undercard": false,
+      "special": ""
+    },
+    {
+      "team": "Nana",
+      "season_champion": true,
+      "title_card": true,
+      "undercard": false,
+      "special": ""
+    },
+    {
+      "team": "A Likely Story",
+      "season_champion": false,
+      "title_card": false,
+      "undercard": false,
+      "special": "Big Scene champions"
+    },
+    {
+      "team": "Lobster Tango",
+      "season_champion": false,
+      "title_card": true,
+      "undercard": false,
+      "special": ""
+    },
+    {
+      "team": "Sam & AJ",
+      "season_champion": false,
+      "title_card": true,
+      "undercard": false,
+      "special": ""
+    },
+    {
+      "team": "Scamps",
+      "season_champion": false,
+      "title_card": true,
+      "undercard": false,
+      "special": ""
+    },
+    {
+      "team": "The Silent Soundtrack",
+      "season_champion": false,
+      "title_card": true,
+      "undercard": false,
+      "special": ""
+    },
+    {
+      "team": "The Dish",
+      "season_champion": false,
+      "title_card": true,
+      "undercard": false,
+      "special": ""
+    },
+    {
+      "team": "Goo",
+      "season_champion": false,
+      "title_card": true,
+      "undercard": false,
+      "special": ""
+    },
+    {
+      "team": "A Very Capable Boy",
+      "season_champion": false,
+      "title_card": true,
+      "undercard": false,
+      "special": ""
+    },
+    {
+      "team": "Fluff",
+      "season_champion": false,
+      "title_card": true,
+      "undercard": false,
+      "special": ""
+    },
+    {
+      "team": "Pigeonhole",
+      "season_champion": false,
+      "title_card": false,
+      "undercard": true,
+      "special": ""
+    },
+    {
+      "team": "Jiu Jitsu Entertainment Company",
+      "season_champion": false,
+      "title_card": false,
+      "undercard": true,
+      "special": ""
     }
   ],
   "teams": [

@@ -1,3 +1,20 @@
 {
-  "photos": []
+  "photos": [
+    {
+      "image": "/images/big-scene-rules-dance.jpg",
+      "alt": "The cast dance on stage under a Scrimmage! banner at the Free Association's Big Scene festival"
+    },
+    {
+      "image": "/images/referee-celebrates.jpg",
+      "alt": "A host in a referee shirt celebrates on stage while the teams applaud behind him"
+    },
+    {
+      "image": "/images/hosts-rip-and-kevin.jpg",
+      "alt": "The two hosts on stage in costume, one holding the Scrimmage! champions belt"
+    },
+    {
+      "image": "/images/sheriff-bit.jpg",
+      "alt": "The hosts dressed as sheriffs, talking to the audience"
+    }
+  ]
 }

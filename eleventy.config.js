@@ -48,6 +48,17 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("yearOf", (value) => String(value || "").slice(0, 4));
 
+  // Words wrapped in ==double equals== turn yellow, like the posters.
+  // Use with | safe in templates (the text is escaped here first).
+  eleventyConfig.addFilter("highlight", (value) => {
+    const escaped = String(value || "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    return escaped.replace(/==(.+?)==/g, '<span class="hl">$1</span>');
+  });
+
+  // Strips the == markers for places that can't show colour (page titles, alt text).
+  eleventyConfig.addFilter("plain", (value) => String(value || "").replace(/==/g, ""));
+
   return {
     dir: { input: "src", output: "_site" },
     templateFormats: ["njk"],

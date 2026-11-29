@@ -1,188 +1,137 @@
 ---
-permalink: /index.html
+layout: base.njk
+permalink: /
 ---
 {%- set upcomingShows = shows.shows | upcoming -%}
 {%- set nextShow = upcomingShows[0] -%}
-<!doctype html>
-<html lang="en-GB">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ settings.title }} {{ settings.tagline }}</title>
-  <meta name="description" content="{{ settings.intro }}">
-  <meta property="og:title" content="{{ settings.title }} {{ settings.tagline }}">
-  <meta property="og:description" content="{{ settings.intro }}">
-  <meta property="og:type" content="website">
-  {%- if settings.share_image %}
-  <meta property="og:image" content="{{ settings.share_image }}">
-  <meta name="twitter:card" content="summary_large_image">
-  {%- endif %}
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css">
-</head>
-<body>
 
-<header class="hero{% if settings.hero_image %} hero--photo{% endif %}"{% if settings.hero_image %} style="--hero-image: url('{{ settings.hero_image }}')"{% endif %}>
-  <div class="wrap hero__inner">
-    <h1 class="hero__title">
-      {%- if settings.logo -%}
-        <img src="{{ settings.logo }}" alt="{{ settings.title }}" class="hero__logo">
-      {%- else -%}
-        {{ settings.title }}
-      {%- endif -%}
-    </h1>
-    <p class="hero__tagline">{{ settings.tagline }}</p>
-    <p class="hero__intro">{{ settings.intro }}</p>
-  </div>
-</header>
-
-<main>
-
-  <section class="section section--next" id="shows" aria-labelledby="shows-heading">
-    <div class="wrap">
-      <h2 class="eyebrow" id="shows-heading">Next match</h2>
-
-      <ol class="shows" data-shows>
-        {%- for show in upcomingShows %}
-        <li class="show{% if loop.first %} show--next{% endif %}" data-date="{{ show.date }}">
-          {%- if show.label %}<p class="show__label">{{ show.label }}</p>{% endif %}
-          <p class="show__date">{{ show.date | longDate }} <span class="show__year">{{ show.date | yearOf }}</span></p>
-          <p class="show__where">
-            {{ show.venue }}{% if show.time %} <span aria-hidden="true">·</span> {{ show.time }}{% endif %}
-          </p>
-          {%- if show.address %}<p class="show__address">{{ show.address }}</p>{% endif %}
-          {%- if show.lineup and show.lineup.length %}
-          <p class="show__lineup">{% for team in show.lineup %}{{ team }}{% if not loop.last %} <span class="v">v</span> {% endif %}{% endfor %}</p>
-          {%- endif %}
-          {%- if show.ticket_url %}
-          <a class="button" href="{{ show.ticket_url }}" target="_blank" rel="noopener">Get tickets</a>
-          {%- endif %}
-        </li>
-        {%- endfor %}
-      </ol>
-
-      <p class="shows__empty" data-shows-empty{% if upcomingShows.length %} hidden{% endif %}>
-        New dates coming soon. Follow <a href="https://instagram.com/{{ settings.instagram }}">@{{ settings.instagram }}</a> to hear first.
+<section class="hero chalk">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <h1 class="hero__logo">
+        {%- if site.logo -%}
+          <img src="{{ site.logo }}" alt="{{ site.title }} {{ site.tagline }}" width="1600" height="579">
+        {%- else -%}{{ site.title }}{%- endif -%}
+      </h1>
+      <p class="hero__intro">{{ home.intro }}</p>
+      {%- if nextShow %}
+      <p class="hero__next" data-hero-next>
+        <span class="chip">Next match</span>
+        <span class="chip chip--light">{{ nextShow.date | longDate }}</span>
+        <span class="chip chip--light">{{ nextShow.venue }}</span>
+      </p>
+      {%- endif %}
+      <p class="hero__actions">
+        {%- if nextShow and nextShow.ticket_url %}<a class="button" href="{{ nextShow.ticket_url }}" target="_blank" rel="noopener">Get tickets</a>{% endif %}
+        <a class="button button--ghost" href="/shows/">All shows</a>
       </p>
     </div>
-  </section>
+    {%- if home.hero_image %}
+    <figure class="hero__photo polaroid">
+      <img src="{{ home.hero_image }}" alt="{{ home.hero_image_alt }}" width="1500" height="2000">
+    </figure>
+    {%- endif %}
+  </div>
+</section>
 
-  <section class="section" aria-labelledby="how-heading">
-    <div class="wrap">
-      <h2 class="eyebrow" id="how-heading">How it works</h2>
-      <ol class="steps">
-        {%- for step in settings.how_it_works %}
-        <li class="step">
-          <span class="step__num" aria-hidden="true">{{ "0" + loop.index }}</span>
-          <h3 class="step__title">{{ step.title }}</h3>
-          <p>{{ step.text }}</p>
-        </li>
-        {%- endfor %}
-      </ol>
+{%- if home.strapline %}
+<div class="banner-band" aria-hidden="false">
+  <p class="banner">{{ home.strapline | highlight | safe }}</p>
+</div>
+{%- endif %}
+
+<section class="section concrete" aria-labelledby="next-heading">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="h3d" id="next-heading">Upcoming shows</h2>
+      <a class="link-arrow" href="/shows/">All shows</a>
     </div>
-  </section>
+    {%- set list = upcomingShows.slice(0, 3) -%}
+    {%- set compact = true -%}
+    {% include "show-list.njk" %}
+  </div>
+</section>
 
-  {%- if hosts.hosts and hosts.hosts.length %}
-  <section class="section" aria-labelledby="hosts-heading">
-    <div class="wrap">
-      <h2 class="eyebrow" id="hosts-heading">Your hosts</h2>
-      {%- if settings.hosts_intro %}<p class="lede">{{ settings.hosts_intro }}</p>{% endif %}
-      <ul class="hosts">
+{%- if press.quotes and press.quotes.length %}
+<section class="section chalk" aria-labelledby="reviews-heading">
+  <div class="wrap">
+    <h2 class="marker" id="reviews-heading">The reviews are in!</h2>
+    <ul class="quotes">
+      {%- for q in press.quotes %}
+      <li class="quote quote--{{ loop.index0 % 4 }}">
+        <blockquote><p>&ldquo;{{ q.quote | highlight | safe }}&rdquo;</p></blockquote>
+        {%- if q.source %}<p class="quote__source">{{ q.source }}</p>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section concrete" aria-labelledby="how-heading">
+  <div class="wrap">
+    <h2 class="h3d" id="how-heading">How it works</h2>
+    <ol class="steps">
+      {%- for step in home.how_it_works %}
+      <li class="step">
+        <span class="chip chip--num" aria-hidden="true">{{ loop.index }}</span>
+        <h3 class="step__title">{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+{%- if hosts.hosts and hosts.hosts.length %}
+<section class="section chalk chalk--deep" aria-labelledby="hosts-heading">
+  <div class="wrap hosts">
+    {%- if home.hosts_photo %}
+    <figure class="hosts__photo polaroid polaroid--left">
+      <img src="{{ home.hosts_photo }}" alt="{{ home.hosts_photo_alt }}" width="1333" height="2000" loading="lazy">
+    </figure>
+    {%- endif %}
+    <div class="hosts__text">
+      <h2 class="h3d" id="hosts-heading">Your hosts</h2>
+      {%- if home.hosts_intro %}<p class="lede">{{ home.hosts_intro }}</p>{% endif %}
+      <ul class="host-list">
         {%- for host in hosts.hosts %}
         <li class="host">
-          {%- if host.photo %}<img class="host__photo" src="{{ host.photo }}" alt="{{ host.role }} {{ host.name }}" loading="lazy">{% endif %}
-          {%- if host.role %}<p class="host__role">{{ host.role }}</p>{% endif %}
+          {%- if host.role %}<span class="chip chip--pink">{{ host.role }}</span>{% endif %}
           <h3 class="host__name">{{ host.name }}</h3>
           {%- if host.blurb %}<p class="host__blurb">{{ host.blurb }}</p>{% endif %}
         </li>
         {%- endfor %}
       </ul>
     </div>
-  </section>
-  {%- endif %}
+  </div>
+</section>
+{%- endif %}
 
-  {%- if press.quotes and press.quotes.length %}
-  <section class="section" aria-labelledby="press-heading">
-    <div class="wrap">
-      <h2 class="eyebrow" id="press-heading">What people say</h2>
-      <ul class="quotes">
-        {%- for q in press.quotes %}
-        <li class="quote">
-          <blockquote><p>{{ q.quote }}</p></blockquote>
-          <p class="quote__source">{% if q.url %}<a href="{{ q.url }}" target="_blank" rel="noopener">{{ q.source }}</a>{% else %}{{ q.source }}{% endif %}</p>
-        </li>
-        {%- endfor %}
-      </ul>
+{%- if info.venues and info.venues.length %}
+<section class="section concrete" aria-labelledby="where-heading">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="h3d" id="where-heading">Where we play</h2>
+      <a class="link-arrow" href="/info/">Venue info and FAQs</a>
     </div>
-  </section>
-  {%- endif %}
-
-  {%- if photos.photos and photos.photos.length %}
-  <section class="section section--photos" aria-label="Photos">
-    <div class="wrap">
-      <ul class="photos">
-        {%- for p in photos.photos %}
-        <li><img src="{{ p.image }}" alt="{{ p.alt }}" loading="lazy"></li>
-        {%- endfor %}
-      </ul>
-    </div>
-  </section>
-  {%- endif %}
-
-  {%- if teams.teams and teams.teams.length %}
-  <section class="section" aria-labelledby="teams-heading">
-    <div class="wrap">
-      <h2 class="eyebrow" id="teams-heading">Teams who've played</h2>
-      <p class="card">
-        {%- for team in teams.teams -%}
-          <span class="card__team">{{ team.name }}{% if team.home_team %}<small>Home team</small>{% endif %}</span>
-          {%- if not loop.last %} <span class="v" aria-hidden="true">v</span> {% endif -%}
-        {%- endfor -%}
-      </p>
-    </div>
-  </section>
-  {%- endif %}
-
-  {%- if settings.about %}
-  <section class="section" aria-labelledby="about-heading">
-    <div class="wrap wrap--narrow">
-      <h2 class="eyebrow" id="about-heading">About</h2>
-      <p class="about">{{ settings.about }}</p>
-    </div>
-  </section>
-  {%- endif %}
-
-</main>
-
-<footer class="footer">
-  <div class="wrap footer__inner">
-    <p class="footer__name">{{ settings.title }}</p>
-    <ul class="footer__links">
-      {%- if settings.instagram %}<li><a href="https://instagram.com/{{ settings.instagram }}">Instagram @{{ settings.instagram }}</a></li>{% endif %}
-      {%- if settings.email %}<li><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></li>{% endif %}
+    <ul class="venues">
+      {%- for v in info.venues %}
+      <li class="venue">
+        <h3 class="venue__name">{{ v.name }}</h3>
+        <p class="venue__address">{{ v.address }}</p>
+      </li>
+      {%- endfor %}
     </ul>
   </div>
-</footer>
+</section>
+{%- endif %}
 
-<script>
-  // Hide shows whose date has passed since the site was last rebuilt,
-  // and make the first remaining one the "next match".
-  (function () {
-    var list = document.querySelector("[data-shows]");
-    if (!list) return;
-    var now = new Date();
-    var today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
-    var first = true;
-    list.querySelectorAll("[data-date]").forEach(function (el) {
-      el.classList.remove("show--next");
-      if (el.getAttribute("data-date") < today) { el.remove(); return; }
-      if (first) { el.classList.add("show--next"); first = false; }
-    });
-    if (first) document.querySelector("[data-shows-empty]").hidden = false;
-  })();
-</script>
-</body>
-</html>
+{%- if site.instagram %}
+<section class="follow chalk">
+  <div class="wrap follow__inner">
+    <p class="follow__text">Line-ups, results and the occasional nonsense</p>
+    <a class="button" href="https://www.instagram.com/{{ site.instagram }}/">Follow @{{ site.instagram }}</a>
+  </div>
+</section>
+{%- endif %}

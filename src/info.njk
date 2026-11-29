@@ -1,0 +1,80 @@
+---
+layout: base.njk
+permalink: /info/
+title: Info
+description: How Scrimmage! works, where we play, and answers to common questions.
+---
+<section class="page-head chalk">
+  <div class="wrap">
+    <h1 class="h3d h3d--xl">Info</h1>
+    {%- if info.intro %}<p class="lede">{{ info.intro }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="section concrete" aria-labelledby="how-heading">
+  <div class="wrap">
+    <h2 class="h3d" id="how-heading">How it works</h2>
+    <ol class="steps">
+      {%- for step in home.how_it_works %}
+      <li class="step">
+        <span class="chip chip--num" aria-hidden="true">{{ loop.index }}</span>
+        <h3 class="step__title">{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+{%- if info.venues and info.venues.length %}
+<section class="section chalk" aria-labelledby="venues-heading">
+  <div class="wrap">
+    <h2 class="h3d" id="venues-heading">Venues</h2>
+    <ul class="venues venues--full">
+      {%- for v in info.venues %}
+      <li class="venue">
+        <h3 class="venue__name">{{ v.name }}</h3>
+        <p class="venue__address">{{ v.address }}</p>
+        {%- if v.notes %}<p class="venue__notes">{{ v.notes }}</p>{% endif %}
+        {%- if v.map_url %}<a class="link-arrow" href="{{ v.map_url }}" target="_blank" rel="noopener">Map</a>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+{%- if info.faqs and info.faqs.length %}
+<section class="section concrete" aria-labelledby="faq-heading">
+  <div class="wrap wrap--mid">
+    <h2 class="h3d" id="faq-heading">FAQs</h2>
+    <div class="faqs">
+      {%- for f in info.faqs %}
+      <details class="faq">
+        <summary>{{ f.question }}</summary>
+        <p>{{ f.answer }}</p>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if info.about %}
+<section class="section chalk chalk--deep" aria-labelledby="about-heading">
+  <div class="wrap wrap--mid">
+    <h2 class="h3d" id="about-heading">About</h2>
+    <p class="about">{{ info.about }}</p>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section concrete" aria-labelledby="contact-heading">
+  <div class="wrap wrap--mid">
+    <h2 class="h3d" id="contact-heading">Contact</h2>
+    <p class="contact">
+      {%- if site.email %}Press and general enquiries: <a href="mailto:{{ site.email }}">{{ site.email }}</a><br>{% endif %}
+      {%- if site.instagram %}Instagram: <a href="https://www.instagram.com/{{ site.instagram }}/">@{{ site.instagram }}</a>{% endif %}
+    </p>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+{
+  "intro": "Everything you need to know before the night.",
+  "venues": [
+    {
+      "name": "The Free Association",
+      "address": "26 Old Union Yard, 228 Union Street, London SE1 0LR",
+      "notes": "Unreserved seating. Shows here are 14+.",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=The+Free+Association+228+Union+Street+London+SE1+0LR"
+    },
+    {
+      "name": "The Landor Pub",
+      "address": "London SW9 9PH",
+      "notes": "",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=The+Landor+Pub+SW9+9PH"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do I need to know anything about improv?",
+      "answer": "No. Everything is made up on the spot, and the hosts explain the rules at the start of the night."
+    },
+    {
+      "question": "How long is the show?",
+      "answer": "Around two hours, with an interval."
+    },
+    {
+      "question": "How does the vote work?",
+      "answer": "Everyone in the audience gets a vote. The votes decide who wins."
+    },
+    {
+      "question": "Is there an age limit?",
+      "answer": "Shows at the Free Association are 14+. Check the ticket page for other venues."
+    }
+  ],
+  "about": "Scrimmage! started in 2024, when most of Twelve People didn't make it through the Free Association's house team auditions. So they made their own show. It played the FA's Big Scene festival in May 2026 and is now a regular part of the Free Association's programme.",
+  "play_title": "Want your team to play?",
+  "play_text": "Scrimmage! features indie improv teams from across London. If your team wants a shot, email us with your team name and a bit about you."
+}

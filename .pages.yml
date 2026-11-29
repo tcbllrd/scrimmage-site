@@ -22,14 +22,18 @@ content:
             label: Date
             type: date
             required: true
-          - name: time
-            label: Start time
-            type: string
-            description: e.g. 7:30pm (optional)
           - name: label
             label: Label
             type: string
             description: Optional, e.g. Season finale
+          - name: doors
+            label: Doors
+            type: string
+            description: e.g. 6:50pm
+          - name: time
+            label: Show starts
+            type: string
+            description: e.g. 7:00pm
           - name: venue
             label: Venue
             type: string
@@ -37,33 +41,47 @@ content:
           - name: address
             label: Address
             type: string
-          - name: ticket_url
-            label: Ticket link
+          - name: price
+            label: Price
             type: string
-            description: Full link to the ticket page, starting with https://
+            description: e.g. £12 (£10.50 FA members)
+          - name: age
+            label: Age rating
+            type: string
+            description: e.g. 14+
           - name: lineup
             label: Teams playing
             description: Optional. Leave empty until the line-up is confirmed.
             type: string
             list: true
+          - name: ticket_url
+            label: Ticket link
+            type: string
+            description: Full link to the ticket page, starting with https://
 
-  - name: settings
-    label: Page text
+  - name: home
+    label: Home page
     type: file
-    path: src/_data/settings.json
+    path: src/_data/home.json
     format: json
     fields:
-      - name: title
-        label: Show name
-        type: string
-      - name: tagline
-        label: Tagline
-        type: string
       - name: intro
-        label: Intro (under the tagline)
+        label: Intro (under the logo)
         type: text
+      - name: hero_image
+        label: Top photo
+        type: image
+      - name: hero_image_alt
+        label: Top photo description
+        type: string
+        description: A few words on what's in the photo, for screen readers
+      - name: strapline
+        label: Pink banner text
+        type: text
+        description: Wrap words in double equals signs to make them yellow, like ==this==
       - name: how_it_works
         label: How it works
+        description: Also used on the Info page.
         type: object
         list: true
         fields:
@@ -76,27 +94,12 @@ content:
       - name: hosts_intro
         label: Hosts section intro
         type: text
-      - name: about
-        label: About
-        type: text
-      - name: instagram
-        label: Instagram handle (without the @)
+      - name: hosts_photo
+        label: Hosts photo
+        type: image
+      - name: hosts_photo_alt
+        label: Hosts photo description
         type: string
-      - name: email
-        label: Contact email
-        type: string
-      - name: logo
-        label: Wordmark image
-        description: Optional. A transparent PNG or SVG. Replaces the text title at the top.
-        type: image
-      - name: hero_image
-        label: Top background photo
-        description: Optional. Sits behind the title, darkened so the text stays readable.
-        type: image
-      - name: share_image
-        label: Link preview image
-        description: Optional. Shows when the link is shared on WhatsApp, Instagram DMs etc. 1200 x 630 works best.
-        type: image
 
   - name: hosts
     label: Hosts
@@ -119,18 +122,94 @@ content:
           - name: blurb
             label: One line about them
             type: text
-          - name: photo
-            label: Photo
-            type: image
+
+  - name: press
+    label: Reviews
+    type: file
+    path: src/_data/press.json
+    format: json
+    fields:
+      - name: quotes
+        label: Quotes
+        description: Wrap words in double equals signs to make them yellow, like ==this==. The section hides itself if there are no quotes.
+        type: object
+        list: true
+        fields:
+          - name: quote
+            label: Quote
+            type: text
+          - name: source
+            label: Source (optional)
+            type: string
+
+  - name: info
+    label: Info page
+    type: file
+    path: src/_data/info.json
+    format: json
+    fields:
+      - name: intro
+        label: Intro
+        type: text
+      - name: venues
+        label: Venues
+        description: Also listed on the home page.
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+          - name: address
+            label: Address
+            type: string
+          - name: notes
+            label: Notes
+            type: text
+          - name: map_url
+            label: Map link
+            type: string
+      - name: faqs
+        label: FAQs
+        type: object
+        list: true
+        fields:
+          - name: question
+            label: Question
+            type: string
+          - name: answer
+            label: Answer
+            type: text
+      - name: about
+        label: About
+        type: text
+      - name: play_title
+        label: Teams page call-out heading
+        type: string
+      - name: play_text
+        label: Teams page call-out text
+        type: text
 
   - name: teams
-    label: Teams who've played
+    label: Teams and champions
     type: file
     path: src/_data/teams.json
     format: json
     fields:
+      - name: champions
+        label: Champions
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            description: e.g. October champions
+          - name: team
+            label: Team
+            type: string
       - name: teams
-        label: Teams
+        label: Teams who've played
         type: object
         list: true
         fields:
@@ -141,38 +220,14 @@ content:
             label: Home team
             type: boolean
 
-  - name: press
-    label: Press quotes
-    type: file
-    path: src/_data/press.json
-    format: json
-    fields:
-      - name: quotes
-        label: Quotes
-        description: This section stays hidden on the site until you add at least one quote.
-        type: object
-        list: true
-        fields:
-          - name: quote
-            label: Quote
-            type: text
-          - name: source
-            label: Source
-            type: string
-            description: e.g. Impro Post
-          - name: url
-            label: Link to the review (optional)
-            type: string
-
   - name: photos
-    label: Photos
+    label: Gallery
     type: file
     path: src/_data/photos.json
     format: json
     fields:
       - name: photos
         label: Photos
-        description: This section stays hidden on the site until you add at least one photo.
         type: object
         list: true
         fields:
@@ -183,3 +238,32 @@ content:
             label: Description
             type: string
             description: A few words on what's in the photo, for screen readers
+
+  - name: site
+    label: Site settings
+    type: file
+    path: src/_data/site.json
+    format: json
+    fields:
+      - name: title
+        label: Show name
+        type: string
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: description
+        label: Search and link preview description
+        type: text
+      - name: logo
+        label: Logo
+        type: image
+      - name: share_image
+        label: Link preview image
+        description: Shows when the link is shared on WhatsApp, Instagram DMs etc. 1200 x 630 works best.
+        type: image
+      - name: instagram
+        label: Instagram handle (without the @)
+        type: string
+      - name: email
+        label: Contact email
+        type: string

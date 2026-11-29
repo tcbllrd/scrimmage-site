@@ -1,0 +1,95 @@
+{%- set upcomingShows = shows.shows | upcoming -%}
+{%- set ticketLink = "/shows/" -%}
+{%- for s in upcomingShows -%}{%- if s.ticket_url and ticketLink == "/shows/" -%}{%- set ticketLink = s.ticket_url -%}{%- endif -%}{%- endfor -%}
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} | {{ site.title }}{% else %}{{ site.title }} {{ site.tagline }}{% endif %}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <meta property="og:title" content="{% if title %}{{ title }} | {{ site.title }}{% else %}{{ site.title }} {{ site.tagline }}{% endif %}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:type" content="website">
+  {%- if site.share_image %}
+  <meta property="og:image" content="{{ site.share_image }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- endif %}
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+  <div class="wrap nav__inner">
+    <a class="nav__logo" href="/" aria-label="{{ site.title }} home">
+      {%- if site.logo %}<img src="{{ site.logo }}" alt="" width="1600" height="579">{% else %}{{ site.title }}{% endif -%}
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-toggle>Menu</button>
+    <nav id="nav-links" class="nav__links" aria-label="Main">
+      <a href="/shows/"{% if page.url == "/shows/" %} aria-current="page"{% endif %}>Shows</a>
+      <a href="/info/"{% if page.url == "/info/" %} aria-current="page"{% endif %}>Info</a>
+      <a href="/teams/"{% if page.url == "/teams/" %} aria-current="page"{% endif %}>Teams</a>
+      <a href="/gallery/"{% if page.url == "/gallery/" %} aria-current="page"{% endif %}>Gallery</a>
+      <a class="button button--small" href="{{ ticketLink }}"{% if ticketLink != "/shows/" %} target="_blank" rel="noopener"{% endif %}>Tickets</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{{ content | safe }}
+</main>
+
+<div class="stripe" aria-hidden="true"></div>
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <a class="footer__logo" href="/" aria-label="{{ site.title }} home">
+      {%- if site.logo %}<img src="{{ site.logo }}" alt="" width="1600" height="579" loading="lazy">{% else %}{{ site.title }}{% endif -%}
+    </a>
+    <div class="footer__cols">
+      <ul class="footer__list">
+        <li><a href="/shows/">Shows</a></li>
+        <li><a href="/info/">Info</a></li>
+        <li><a href="/teams/">Teams</a></li>
+        <li><a href="/gallery/">Gallery</a></li>
+      </ul>
+      <ul class="footer__list">
+        {%- if site.instagram %}<li><a href="https://www.instagram.com/{{ site.instagram }}/">Instagram @{{ site.instagram }}</a></li>{% endif %}
+        {%- if site.email %}<li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  (function () {
+    var nav = document.querySelector("[data-nav]");
+    var btn = document.querySelector("[data-nav-toggle]");
+    if (!nav || !btn) return;
+    btn.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Close" : "Menu";
+    });
+  })();
+
+  // Drop shows whose date has passed since the site was last rebuilt.
+  (function () {
+    var now = new Date();
+    var today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    document.querySelectorAll("[data-shows]").forEach(function (list) {
+      list.querySelectorAll("[data-date]").forEach(function (el) {
+        if (el.getAttribute("data-date") < today) el.remove();
+      });
+      var empty = list.parentNode.querySelector("[data-shows-empty]");
+      if (empty && !list.querySelector("[data-date]")) empty.hidden = false;
+    });
+  })();
+</script>
+</body>
+</html>

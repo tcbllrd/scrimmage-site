@@ -1,0 +1,22 @@
+---
+layout: base.njk
+permalink: /shows/
+title: Shows
+description: Upcoming Scrimmage! dates, venues, line-ups and tickets.
+---
+{%- set upcomingShows = shows.shows | upcoming -%}
+
+<section class="page-head chalk">
+  <div class="wrap">
+    <h1 class="h3d h3d--xl">Shows</h1>
+    <p class="lede">Dates, line-ups and tickets for upcoming Scrimmage! nights.</p>
+  </div>
+</section>
+
+<section class="section concrete">
+  <div class="wrap">
+    {%- set list = upcomingShows -%}
+    {%- set compact = false -%}
+    {% include "show-list.njk" %}
+  </div>
+</section>

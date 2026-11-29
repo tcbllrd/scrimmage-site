@@ -1,9 +1,16 @@
 {
+  "champions": [
+    { "title": "October champions", "team": "Sam & AJ" }
+  ],
   "teams": [
     { "name": "Twelve People", "home_team": true },
     { "name": "The Silent Soundtrack", "home_team": false },
-    { "name": "Likely Story", "home_team": false },
+    { "name": "A Likely Story", "home_team": false },
     { "name": "Cold Cuts", "home_team": false },
+    { "name": "Sam & AJ", "home_team": false },
+    { "name": "Lobster Tango", "home_team": false },
+    { "name": "Couples Therapy", "home_team": false },
+    { "name": "Hot Mess Express", "home_team": false },
     { "name": "Sundae", "home_team": false },
     { "name": "Darlings", "home_team": false },
     { "name": "Nana", "home_team": false },

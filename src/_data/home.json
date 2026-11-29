@@ -1,0 +1,23 @@
+{
+  "intro": "London's underground improv fight night. Indie teams go head to head in longform improv, and the audience decides the winner.",
+  "hero_image": "/images/big-scene-rules-dance.jpg",
+  "hero_image_alt": "The cast dance on stage under a Scrimmage! banner at the Free Association's Big Scene festival",
+  "strapline": "Knockout longform ==improv==, audience-fuelled chaos and late-night nonsense",
+  "how_it_works": [
+    {
+      "title": "The teams",
+      "text": "Indie improv teams from across London step up to play."
+    },
+    {
+      "title": "The match",
+      "text": "Teams go head to head with sets of longform improv."
+    },
+    {
+      "title": "The vote",
+      "text": "The audience votes for the winner."
+    }
+  ],
+  "hosts_intro": "Between sets, the hosts run bits that pull the audience into the show.",
+  "hosts_photo": "/images/hosts-rip-and-kevin.jpg",
+  "hosts_photo_alt": "The two hosts on stage in costume, one holding the Scrimmage! champions belt"
+}

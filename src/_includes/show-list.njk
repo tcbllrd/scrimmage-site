@@ -1,0 +1,34 @@
+{#- Expects: list (array of shows), compact (bool) -#}
+<ol class="shows{% if compact %} shows--compact{% endif %}" data-shows>
+  {%- for show in list %}
+  <li class="show" data-date="{{ show.date }}">
+    <div class="show__when">
+      {%- if show.label %}<span class="chip chip--pink">{{ show.label }}</span>{% endif %}
+      <p class="show__date">{{ show.date | longDate }}</p>
+      <p class="show__times">
+        {%- if show.doors %}Doors {{ show.doors }}{% endif %}
+        {%- if show.doors and show.time %} <span aria-hidden="true">/</span> {% endif %}
+        {%- if show.time %}Show {{ show.time }}{% endif -%}
+      </p>
+    </div>
+    <div class="show__what">
+      <span class="chip">{{ show.venue }}</span>
+      {%- if show.address %}<p class="show__address">{{ show.address }}</p>{% endif %}
+      {%- if show.lineup and show.lineup.length %}
+      <p class="show__lineup"><span class="show__featuring">Featuring</span>
+        {% for team in show.lineup %}<span class="show__team">{{ team }}</span>{% if not loop.last %}<span class="show__sep" aria-hidden="true"> / </span>{% endif %}{% endfor %}
+      </p>
+      {%- endif %}
+      {%- if not compact and (show.price or show.age) %}
+      <p class="show__meta">{% if show.price %}{{ show.price }}{% endif %}{% if show.price and show.age %} <span aria-hidden="true">/</span> {% endif %}{% if show.age %}{{ show.age }}{% endif %}</p>
+      {%- endif %}
+    </div>
+    <div class="show__cta">
+      {%- if show.ticket_url %}<a class="button" href="{{ show.ticket_url }}" target="_blank" rel="noopener">Get tickets</a>{% endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>
+<p class="shows__empty" data-shows-empty{% if list.length %} hidden{% endif %}>
+  New dates coming soon. Follow <a href="https://www.instagram.com/{{ site.instagram }}/">@{{ site.instagram }}</a> to hear first.
+</p>

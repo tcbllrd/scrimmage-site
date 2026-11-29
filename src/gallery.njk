@@ -1,0 +1,25 @@
+---
+layout: base.njk
+permalink: /gallery/
+title: Gallery
+description: Photos from Scrimmage! nights.
+---
+<section class="page-head chalk">
+  <div class="wrap">
+    <h1 class="h3d h3d--xl">Gallery</h1>
+  </div>
+</section>
+
+<section class="section concrete">
+  <div class="wrap">
+    {%- if photos.photos and photos.photos.length %}
+    <ul class="gallery">
+      {%- for p in photos.photos %}
+      <li><a href="{{ p.image }}" target="_blank" rel="noopener"><img src="{{ p.image }}" alt="{{ p.alt }}" loading="lazy"></a></li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="lede">Photos coming soon.</p>
+    {%- endif %}
+  </div>
+</section>

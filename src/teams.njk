@@ -1,0 +1,48 @@
+---
+layout: base.njk
+permalink: /teams/
+title: Teams
+description: Scrimmage! champions and the teams who've played.
+---
+<section class="page-head chalk">
+  <div class="wrap">
+    <h1 class="h3d h3d--xl">Teams</h1>
+    <p class="lede">The champions, the challengers and everyone who's stepped up to play.</p>
+  </div>
+</section>
+
+{%- if teams.champions and teams.champions.length %}
+<section class="section concrete" aria-labelledby="champs-heading">
+  <div class="wrap">
+    <h2 class="h3d" id="champs-heading">Champions</h2>
+    <ul class="champs">
+      {%- for c in teams.champions %}
+      <li class="champ"><span class="chip chip--yellow">{{ c.title }}</span><span class="champ__team">{{ c.team }}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+{%- if teams.teams and teams.teams.length %}
+<section class="section chalk" aria-labelledby="teams-heading">
+  <div class="wrap">
+    <h2 class="h3d" id="teams-heading">Teams who've played</h2>
+    <p class="card">
+      {%- for team in teams.teams -%}
+        <span class="card__team">{{ team.name }}{% if team.home_team %}<small>Home team</small>{% endif %}{% if not loop.last %}<span class="vs" aria-hidden="true">vs</span>{% endif %}</span>{% if not loop.last %} {% endif %}
+      {%- endfor -%}
+    </p>
+  </div>
+</section>
+{%- endif %}
+
+{%- if info.play_title %}
+<section class="section concrete" aria-labelledby="play-heading">
+  <div class="wrap wrap--mid">
+    <h2 class="h3d" id="play-heading">{{ info.play_title }}</h2>
+    <p class="about">{{ info.play_text }}</p>
+    {%- if site.email %}<p><a class="button" href="mailto:{{ site.email }}?subject=Scrimmage!%20team%20enquiry">Get in touch</a></p>{% endif %}
+  </div>
+</section>
+{%- endif %}

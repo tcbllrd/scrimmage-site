@@ -13,7 +13,7 @@ Go to app.pagescms.org, sign in with GitHub and open this repo. You'll see:
 
 In the Reviews and the pink banner, wrap words in ==double equals== to make them yellow.
 
-Each save goes straight to GitHub, and Netlify rebuilds the live site in about a minute.
+Each save goes straight to GitHub, and GitHub Pages rebuilds the live site in a minute or two. You can watch builds under the Actions tab.
 
 ## How it's built
 
@@ -21,6 +21,6 @@ Each save goes straight to GitHub, and Netlify rebuilds the live site in about a
 - Content lives in `src/_data/*.json`. Pages CMS edits these files.
 - Images uploaded through Pages CMS go in `src/images`.
 - Styles are in `src/assets/styles.css`. Colours are at the top of that file.
-- Netlify settings are in `netlify.toml`.
+- Hosting is GitHub Pages. The build and publish steps are in `.github/workflows/pages.yml`.
 
 To run it on your own computer: `npm install`, then `npm start`.

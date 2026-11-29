@@ -1,19 +1,20 @@
-{#- Expects: belts (array of champions) -#}
-<ul class="belts">
+{#- Expects: belts (array of champions), legend (bool) -#}
+{%- if legend %}
+<p class="champ-legend" aria-hidden="true">
+  <span class="champ-key champ-key--gold">Season champions</span>
+  <span class="champ-key champ-key--special">Special titles</span>
+  <span class="champ-key champ-key--silver">Title card</span>
+  <span class="champ-key champ-key--bronze">Undercard</span>
+</p>
+{%- endif %}
+<ul class="champ-grid">
   {%- for c in belts %}
-  {%- set tier = c | beltTier %}
-  <li class="belt-card belt-card--{{ tier }}">
-    <div class="belt">
-      <span class="belt__side" aria-hidden="true"></span>
-      <span class="belt__plate"><span class="belt__face"><span class="belt__name">{{ c.team }}</span></span></span>
-      <span class="belt__side" aria-hidden="true"></span>
-    </div>
-    <p class="belt-card__titles">
-      {%- if c.season_champion %}<span class="chip chip--yellow">Season champions</span>{% endif %}
-      {%- if c.special %}<span class="chip chip--pink">{{ c.special }}</span>{% endif %}
-      {%- if c.title_card %}<span class="chip chip--light">Title card</span>{% endif %}
-      {%- if c.undercard %}<span class="chip">Undercard</span>{% endif %}
-    </p>
+  <li class="champ-tile champ-tile--{{ c | beltTier }}">
+    <span class="champ-tile__name">{{ c.team }}</span>
+    <span class="champ-tile__titles">
+      {{ c | titlesOf | join(" / ") }}
+    </span>
+    {%- if c.note %}<span class="champ-tile__note">{{ c.note }}</span>{% endif %}
   </li>
   {%- endfor %}
 </ul>

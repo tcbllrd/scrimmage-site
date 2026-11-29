@@ -6,98 +6,136 @@
       "season_champion": true,
       "title_card": true,
       "undercard": false,
-      "special": ""
+      "special": "",
+      "note": ""
     },
     {
       "team": "Five Not Guys",
       "season_champion": true,
       "title_card": true,
       "undercard": false,
-      "special": ""
+      "special": "",
+      "note": ""
     },
     {
       "team": "Nana",
       "season_champion": true,
       "title_card": true,
       "undercard": false,
-      "special": ""
+      "special": "",
+      "note": ""
     },
     {
       "team": "A Likely Story",
       "season_champion": false,
       "title_card": false,
       "undercard": false,
-      "special": "Big Scene champions"
+      "special": "Big Scene champions",
+      "note": ""
     },
     {
       "team": "Lobster Tango",
       "season_champion": false,
       "title_card": true,
-      "undercard": false,
-      "special": ""
+      "undercard": true,
+      "special": "",
+      "note": ""
     },
     {
       "team": "Sam & AJ",
       "season_champion": false,
       "title_card": true,
       "undercard": false,
-      "special": ""
+      "special": "",
+      "note": ""
     },
     {
       "team": "Scamps",
       "season_champion": false,
       "title_card": true,
       "undercard": false,
-      "special": ""
+      "special": "",
+      "note": ""
     },
     {
       "team": "The Silent Soundtrack",
       "season_champion": false,
       "title_card": true,
       "undercard": false,
-      "special": ""
+      "special": "",
+      "note": ""
     },
     {
       "team": "The Dish",
       "season_champion": false,
       "title_card": true,
       "undercard": false,
-      "special": ""
+      "special": "",
+      "note": ""
     },
     {
       "team": "Goo",
       "season_champion": false,
       "title_card": true,
       "undercard": false,
-      "special": ""
+      "special": "",
+      "note": ""
     },
     {
       "team": "A Very Capable Boy",
       "season_champion": false,
       "title_card": true,
       "undercard": false,
-      "special": ""
+      "special": "",
+      "note": ""
     },
     {
       "team": "Fluff",
       "season_champion": false,
       "title_card": true,
       "undercard": false,
-      "special": ""
+      "special": "",
+      "note": ""
     },
     {
       "team": "Pigeonhole",
       "season_champion": false,
       "title_card": false,
       "undercard": true,
-      "special": ""
+      "special": "",
+      "note": ""
     },
     {
       "team": "Jiu Jitsu Entertainment Company",
       "season_champion": false,
       "title_card": false,
       "undercard": true,
-      "special": ""
+      "special": "",
+      "note": ""
+    },
+    {
+      "team": "Darlings",
+      "season_champion": false,
+      "title_card": false,
+      "undercard": true,
+      "special": "",
+      "note": ""
+    },
+    {
+      "team": "Book Club",
+      "season_champion": false,
+      "title_card": false,
+      "undercard": true,
+      "special": "",
+      "note": ""
+    },
+    {
+      "team": "Twelve People",
+      "season_champion": false,
+      "title_card": false,
+      "undercard": true,
+      "special": "",
+      "note": "Home team"
     }
   ],
   "teams": [

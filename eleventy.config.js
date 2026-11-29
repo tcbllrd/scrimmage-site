@@ -68,6 +68,12 @@ export default function (eleventyConfig) {
       .sort((a, b) => tierRank[tierOf(a.c)] - tierRank[tierOf(b.c)] || a.i - b.i)
       .map((x) => x.c)
   );
+  eleventyConfig.addFilter("titlesOf", (c = {}) => [
+    c.season_champion && "Season champions",
+    c.special,
+    c.title_card && "Title card",
+    c.undercard && "Undercard",
+  ].filter(Boolean));
   eleventyConfig.addFilter("seasonChamps", (list = []) => list.filter((c) => c.season_champion));
 
   // Strips the == markers for places that can't show colour (page titles, alt text).

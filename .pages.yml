@@ -221,6 +221,10 @@ content:
             label: Special title (optional)
             type: string
             description: e.g. Big Scene champions
+          - name: note
+            label: Note (optional)
+            type: string
+            description: Small text under the titles, e.g. Home team
       - name: teams
         label: Teams who've played
         type: object

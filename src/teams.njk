@@ -17,6 +17,7 @@ description: Scrimmage! champions and the teams who've played.
     <h2 class="h3d" id="champs-heading">Hall of champions</h2>
     {%- if teams.champions_intro %}<p class="lede">{{ teams.champions_intro }}</p>{% endif %}
     {%- set belts = teams.champions | byTier -%}
+    {%- set legend = true -%}
     {% include "belts.njk" %}
   </div>
 </section>

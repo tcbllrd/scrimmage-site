@@ -1,0 +1,16 @@
+{
+  "hosts": [
+    {
+      "name": "Rip Van Winkle",
+      "role": "Referee",
+      "blurb": "Delightfully unhelpful.",
+      "photo": ""
+    },
+    {
+      "name": "Kevin",
+      "role": "Coach",
+      "blurb": "Doing his best.",
+      "photo": ""
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+# Pages CMS config: this decides what you can edit at app.pagescms.org
+# Every save commits to GitHub, and Netlify rebuilds the site about a minute later.
+
+media:
+  input: src/images
+  output: /images
+
+content:
+  - name: shows
+    label: Shows
+    type: file
+    path: src/_data/shows.json
+    format: json
+    fields:
+      - name: shows
+        label: Shows
+        description: Past dates disappear from the site automatically, so you only need to add new ones.
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: Date
+            type: date
+            required: true
+          - name: time
+            label: Start time
+            type: string
+            description: e.g. 7:30pm (optional)
+          - name: label
+            label: Label
+            type: string
+            description: Optional, e.g. Season finale
+          - name: venue
+            label: Venue
+            type: string
+            required: true
+          - name: address
+            label: Address
+            type: string
+          - name: ticket_url
+            label: Ticket link
+            type: string
+            description: Full link to the ticket page, starting with https://
+          - name: lineup
+            label: Teams playing
+            description: Optional. Leave empty until the line-up is confirmed.
+            type: string
+            list: true
+
+  - name: settings
+    label: Page text
+    type: file
+    path: src/_data/settings.json
+    format: json
+    fields:
+      - name: title
+        label: Show name
+        type: string
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: intro
+        label: Intro (under the tagline)
+        type: text
+      - name: how_it_works
+        label: How it works
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Heading
+            type: string
+          - name: text
+            label: Text
+            type: text
+      - name: hosts_intro
+        label: Hosts section intro
+        type: text
+      - name: about
+        label: About
+        type: text
+      - name: instagram
+        label: Instagram handle (without the @)
+        type: string
+      - name: email
+        label: Contact email
+        type: string
+      - name: logo
+        label: Wordmark image
+        description: Optional. A transparent PNG or SVG. Replaces the text title at the top.
+        type: image
+      - name: hero_image
+        label: Top background photo
+        description: Optional. Sits behind the title, darkened so the text stays readable.
+        type: image
+      - name: share_image
+        label: Link preview image
+        description: Optional. Shows when the link is shared on WhatsApp, Instagram DMs etc. 1200 x 630 works best.
+        type: image
+
+  - name: hosts
+    label: Hosts
+    type: file
+    path: src/_data/hosts.json
+    format: json
+    fields:
+      - name: hosts
+        label: Hosts
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+          - name: role
+            label: Role
+            type: string
+            description: e.g. Referee
+          - name: blurb
+            label: One line about them
+            type: text
+          - name: photo
+            label: Photo
+            type: image
+
+  - name: teams
+    label: Teams who've played
+    type: file
+    path: src/_data/teams.json
+    format: json
+    fields:
+      - name: teams
+        label: Teams
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Team name
+            type: string
+          - name: home_team
+            label: Home team
+            type: boolean
+
+  - name: press
+    label: Press quotes
+    type: file
+    path: src/_data/press.json
+    format: json
+    fields:
+      - name: quotes
+        label: Quotes
+        description: This section stays hidden on the site until you add at least one quote.
+        type: object
+        list: true
+        fields:
+          - name: quote
+            label: Quote
+            type: text
+          - name: source
+            label: Source
+            type: string
+            description: e.g. Impro Post
+          - name: url
+            label: Link to the review (optional)
+            type: string
+
+  - name: photos
+    label: Photos
+    type: file
+    path: src/_data/photos.json
+    format: json
+    fields:
+      - name: photos
+        label: Photos
+        description: This section stays hidden on the site until you add at least one photo.
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+          - name: alt
+            label: Description
+            type: string
+            description: A few words on what's in the photo, for screen readers

@@ -1,0 +1,18 @@
+{
+  "teams": [
+    { "name": "Twelve People", "home_team": true },
+    { "name": "The Silent Soundtrack", "home_team": false },
+    { "name": "Likely Story", "home_team": false },
+    { "name": "Cold Cuts", "home_team": false },
+    { "name": "Sundae", "home_team": false },
+    { "name": "Darlings", "home_team": false },
+    { "name": "Nana", "home_team": false },
+    { "name": "The Wilsons", "home_team": false },
+    { "name": "Comedasians", "home_team": false },
+    { "name": "Gatekeepers", "home_team": false },
+    { "name": "Hoof", "home_team": false },
+    { "name": "Lizard Brain", "home_team": false },
+    { "name": "Five Not Guys", "home_team": false },
+    { "name": "Snack Time", "home_team": false }
+  ]
+}

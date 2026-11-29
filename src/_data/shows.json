@@ -9,7 +9,12 @@
       "address": "26 Old Union Yard, 228 Union Street, London SE1 0LR",
       "price": "£12 (£10.50 FA members)",
       "age": "14+",
-      "lineup": ["Cold Cuts", "The Silent Soundtrack", "A Likely Story", "Twelve People"],
+      "lineup": [
+        "Scamps",
+        "Lobster Tango",
+        "Sam & AJ",
+        "Twelve People"
+      ],
       "ticket_url": "https://www.thefreeassociation.co.uk/improv-comedy-shows/whats-on/scrimmage-improv-fight-night"
     }
   ]
